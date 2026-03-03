@@ -98,3 +98,4 @@ History table updated
 | [[Daemon Management]] | Status, logs, restart, service unit details |
 | [[Uninstall]] | Admin route, daemon removal, manual SQL cleanup |
 | [[Credits]] | Open source tools and licenses |
+| [[Contributing]] | Local dev setup, running PHPStan, CI jobs, submitting changes |
