@@ -21,7 +21,7 @@
 - [[Contributing]]
 - [Changelog](https://github.com/richardkentgates/metamanager/blob/main/CHANGELOG.md)
 - [Report an Issue](https://github.com/richardkentgates/metamanager/issues)
-- [Product Homepage](https://metamanager.richardkentgates.com)
+- [Website](https://metamanager.richardkentgates.com)
 
 ---
 
