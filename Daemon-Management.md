@@ -7,7 +7,7 @@ Metamanager uses two systemd services to process jobs:
 | `metamanager-compress-daemon` | `jpegtran` / `optipng` / `cwebp` / `ffmpeg` | Lossless compression and video remux |
 | `metamanager-meta-daemon` | ExifTool | Metadata write-back to all file types |
 
-Both daemons run as `www-data`, watch the job queue directory with `inotifywait`, and process jobs immediately on file creation — no polling delay.
+Both daemons run as the web-server user detected at install time by `metamanager-install.sh` (e.g. `www-data` on Debian/Ubuntu, `wordpress` or `apache` on RHEL/AlmaLinux). They watch the job queue directory with `inotifywait`, and process jobs immediately on file creation — no polling delay.
 
 ---
 
@@ -70,8 +70,8 @@ Both service files are installed to `/etc/systemd/system/`. Key configuration:
 ```ini
 [Service]
 Type=simple
-User=www-data
-Group=www-data
+User=<detected-web-user>      # patched by metamanager-install.sh
+Group=<detected-web-user>
 Restart=on-failure
 RestartSec=5
 
@@ -84,7 +84,7 @@ StandardOutput=journal
 StandardError=journal
 ```
 
-`ProtectSystem=strict` and `ReadWritePaths=` require **systemd v232+**. The `WP_CONTENT_DIR` path is patched by the installer — it is not hardcoded in the distributed service file.
+`User` and `Group` are set to the web-server user detected at install time — they are never hardcoded to `www-data` in the distributed service template. `ProtectSystem=strict` and `ReadWritePaths=` require **systemd v232+**. The `WP_CONTENT_DIR` path is patched by the installer — it is not hardcoded in the distributed service file.
 
 ---
 

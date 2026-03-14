@@ -24,8 +24,10 @@ PHP's role is coordinator only: write the instruction, let the daemon execute it
 ```
 WordPress (PHP)                     OS (Bash daemons)
 ─────────────────                   ──────────────────────────────────────
-Upload / edit media file
+Upload / scan / edit media file
        │
+       ├── On upload or scan: import_from_file() reads embedded
+       │   tags into empty WordPress fields — never overwrites.
        ▼
 Write job JSON to                   inotifywait detects new file
   wp-content/metamanager-jobs/             │
@@ -62,7 +64,7 @@ History table updated
 - Video container remux via `ffmpeg -c copy` (no transcoding)
 
 **Metadata**
-- Bidirectional sync: import on upload, write-back on save
+- Bidirectional sync: import on upload or library scan, write-back on save
 - 11 custom fields per file: Creator, Copyright, Owner, Headline, Credit, Keywords, Date Created, Rating, City, State/Province, Country
 - GPS coordinates imported from camera EXIF automatically
 - Images: EXIF + IPTC + XMP written simultaneously

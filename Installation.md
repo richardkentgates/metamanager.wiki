@@ -40,7 +40,7 @@ sudo bash metamanager-install.sh --wp-path /path/to/your/wordpress
 2. Installs all system dependencies via `apt`, `dnf`, or `yum`
 3. Copies the plugin into `wp-content/plugins/metamanager/`
 4. Patches daemon scripts with your actual `WP_CONTENT_DIR` — no hardcoded paths
-5. Installs, enables, and starts both systemd daemons as `www-data`
+5. Installs, enables, and starts both systemd daemons as the detected web-server user (e.g. `www-data` on Debian/Ubuntu, `wordpress` or `apache` on RHEL/AlmaLinux)
 6. Activates the plugin via WP-CLI if available
 
 > **Note:** `cwebp` (`webp` package) and `ffmpeg` are installed automatically when available in the default repositories. If your distribution does not include them, install them manually before running the installer.

@@ -50,14 +50,16 @@ Configuration is in [`phpstan.neon`](https://github.com/richardkentgates/metaman
 
 ## CI / Code Scanning
 
-Every push to `main` and every pull request runs the **Code Scanning** workflow (`.github/workflows/codeql.yml`), which has two jobs:
+Every push to `main` and every pull request runs the **Code Scanning** workflow (`.github/workflows/codeql.yml`), which has six jobs:
 
-| Job | Tool | Scope |
-|-----|------|-------|
-| **CodeQL — JavaScript** | GitHub CodeQL (`security-and-quality`) | `assets/js/` |
-| **PHP Static Analysis** | `php -l` + PHPStan level 5 | All PHP files, matrix PHP 8.0–8.3 |
+| Job | Tool | PHP version | Scope |
+|-----|------|-------------|-------|
+| **PHPUnit Integration Tests** | PHPUnit 9.6 + wp-phpunit | 8.0, 8.1, 8.2, 8.3 | Full integration test suite (62 tests, 114 assertions) against a real WordPress install and MySQL 8.0 |
+| **PHP Lint** | `php -l` | 8.0, 8.1, 8.2, 8.3 | Syntax check on all PHP files |
+| **PHPStan** | Level 5 with WordPress stubs | 8.0, 8.1, 8.2, 8.3 | Static analysis — must produce zero errors |
+| **CodeQL — JavaScript** | GitHub CodeQL (`security-and-quality`) | — | `assets/js/` |
 
-PHP is not a CodeQL language — CodeQL results appear on the Security tab for the JavaScript file only. PHP analysis results appear in the Actions tab.
+PHP is not a CodeQL language — CodeQL results appear on the Security tab for the JavaScript file only. PHP analysis and test results appear in the Actions tab.
 
 The workflow also runs on a weekly schedule (Sunday 03:00 UTC).
 
