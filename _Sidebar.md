@@ -26,4 +26,4 @@
 
 ---
 
-> ⚠ **Beta — working status unknown**
+> ⚠ **Beta**

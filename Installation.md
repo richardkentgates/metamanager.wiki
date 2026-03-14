@@ -1,6 +1,6 @@
 # Installation
 
-> ⚠ **Beta software — working status unknown.** Not tested in production.
+> ⚠ **Beta software.** Functionality may be incomplete or subject to breaking change without notice.
 
 ---
 

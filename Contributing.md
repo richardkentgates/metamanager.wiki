@@ -1,6 +1,6 @@
 # Contributing
 
-> ⚠ **Beta software — working status unknown.** All contributions and feedback are welcome.
+> ⚠ **Beta software.** All contributions and feedback are welcome.
 
 ---
 
