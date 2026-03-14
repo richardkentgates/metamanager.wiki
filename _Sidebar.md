@@ -9,6 +9,7 @@
 **Reference**
 - [[Metadata Fields]]
 - [[Schema and Open Graph]]
+- [[Media Sitemaps]]
 - [[WP-CLI]]
 - [[REST API]]
 

@@ -38,6 +38,21 @@ If an email fails to send, a dismissible admin notice appears at the top of the 
 
 ---
 
+## Sitemaps
+
+Sitemap settings control which XML sitemap endpoints are active. See [[Media Sitemaps]] for the full field-mapping reference and Google Search Console setup.
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Serve media sitemap** | On | Enable `/sitemap-media.xml` — images and video attachments from the Media Library |
+| **Include image nodes** | On | Toggle `<image:image>` extension nodes within the media sitemap |
+| **Serve video sitemap** | On | Enable `/sitemap-video.xml` — video embeds from post content |
+| **YouTube embeds** | On | Include YouTube iframe / oEmbed blocks in the video sitemap |
+| **Vimeo embeds** | On | Include Vimeo iframe / oEmbed blocks in the video sitemap |
+| **Self-hosted video** | On | Include `<video src="…">` tags in the video sitemap |
+
+---
+
 ## Data & Uninstall
 
 | Setting | Description |

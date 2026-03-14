@@ -72,6 +72,8 @@ History table updated
 - Schema.org JSON-LD: `ImageObject`, `VideoObject`, `AudioObject`, `DigitalDocument`
 - Open Graph tags per media type
 - `<link rel="license">` for URL-format copyright values
+- XML media sitemap (`/sitemap-media.xml`) — images and video with extension nodes
+- XML video sitemap (`/sitemap-video.xml`) — self-hosted, YouTube, and Vimeo embeds
 
 **WordPress Integration**
 - Native dashboard fields, job dashboard, Media Library column
@@ -93,6 +95,7 @@ History table updated
 | [[Configuration]] | Settings: compression, REST API, upload notifications, uninstall |
 | [[Metadata Fields]] | Full tag mapping tables for every supported file type |
 | [[Schema and Open Graph]] | JSON-LD output, Open Graph tags, license link |
+| [[Media Sitemaps]] | `/sitemap-media.xml` and `/sitemap-video.xml` — settings, field mapping, Google Search Console |
 | [[WP-CLI]] | All five commands with flags and examples |
 | [[REST API]] | All endpoints, parameters, authentication, access control |
 | [[Daemon Management]] | Status, logs, restart, service unit details |
