@@ -18,7 +18,7 @@ systemctl status metamanager-compress-daemon
 systemctl status metamanager-meta-daemon
 ```
 
-Daemon status is also visible in the **banner at the top of Media → Metamanager** and the Media Library. Detection reads a PID file from `/tmp/` — no `systemctl` privileges are required for the web process.
+Daemon status is also visible in the **banner at the top of Media → Metamanager** and the Media Library. Detection reads a PID file from the `wp-content/metamanager-jobs/` directory — no `systemctl` privileges are required for the web process.
 
 ---
 

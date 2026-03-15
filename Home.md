@@ -77,7 +77,7 @@ History table updated
 - XML video sitemap (`/sitemap-video.xml`) — self-hosted, YouTube, and Vimeo embeds
 
 **WordPress Integration**
-- Native dashboard fields, job dashboard, Media Library column
+- Native dashboard fields, job dashboard, Media Library column with pending-queue indicators
 - WP-CLI command group: `wp metamanager compress|import|scan|queue|stats`
 - Full REST API under `metamanager/v1`
 - REST API access control: disable or restrict to an IP allowlist
