@@ -1,7 +1,5 @@
 # Contributing
 
-> ⚠ **Beta software.** All contributions and feedback are welcome.
-
 ---
 
 ## Reporting Issues

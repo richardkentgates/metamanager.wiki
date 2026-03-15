@@ -1,7 +1,5 @@
 # Installation
 
-> ⚠ **Beta software.** Functionality may be incomplete or subject to breaking change without notice.
-
 ---
 
 ## Requirements

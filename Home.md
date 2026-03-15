@@ -1,5 +1,3 @@
-> ⚠ **Beta software.** Functionality may be incomplete or subject to breaking change without notice. Use at your own risk. [Report issues →](https://github.com/richardkentgates/metamanager/issues)
-
 # Metamanager
 
 **Metamanager** is a WordPress plugin that provides lossless compression for images, video, and audio; bidirectional metadata sync between WordPress fields and embedded file tags (EXIF/IPTC/XMP, ID3, QuickTime atoms, Vorbis comments, and XMP); PDF metadata import; and automatic front-end Schema.org JSON-LD and Open Graph output for all media types — all powered by OS-level daemons and native WordPress APIs.
@@ -7,7 +5,7 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![WordPress](https://img.shields.io/badge/WordPress-6.0%2B-blue)](https://wordpress.org)
 [![PHP](https://img.shields.io/badge/PHP-8.0%2B-purple)](https://php.net)
-[![Status](https://img.shields.io/badge/status-beta-yellow)](https://github.com/richardkentgates/metamanager/releases)
+[![Status](https://img.shields.io/badge/status-stable-green)](https://github.com/richardkentgates/metamanager/releases)
 
 ---
 
