@@ -27,12 +27,15 @@ Standard WordPress authentication (`X-WP-Nonce` header or cookie) and capability
 
 ## Upload Receipts
 
+Upload receipts are always sent to the **site admin**. Each individual WordPress user can control their own receipt preference from **Users → Your Profile → Metamanager → Upload receipts**. The checkbox is enabled by default — uncheck it to stop receiving receipts without affecting other users.
+
+> The sitewide "Enable upload receipts" toggle was removed in v2.1.3. Receipts are now always active for the admin and opt-in per user.
+
 Optional email notifications when media is uploaded.
 
 | Setting | Description |
 |---------|-------------|
-| **Enable upload receipt emails** | When checked, sends a digest email after each batch of uploads. Uploads within a 60-second window are grouped into one email per uploader, plus one to the site admin. |
-| **Extra CC address** | An additional address to CC on every upload receipt. Leave blank to send only to the uploader and the site admin. |
+| **Extra CC address** | An additional address to CC on every upload receipt sent to the admin. Leave blank to send only to the admin. Per-user receipts are controlled from each user's profile page. |
 
 If an email fails to send, a dismissible admin notice appears at the top of the dashboard with a one-click **Retry** button. Dismiss it to discard the failed batch without retrying.
 
