@@ -42,11 +42,32 @@ wp metamanager import 42          # single attachment by ID
 
 ## `scan`
 
-Import metadata for every library file **not yet synced** by Metamanager. Faster than `import all` on large existing libraries — already-synced files are skipped automatically based on the `mm_meta_synced` post meta flag.
+Queue daemon jobs for every library file **not yet processed** by Metamanager. For each unsynced file: reads embedded tags into WordPress fields, then queues a metadata-embedding job and (for images and video) a compression job — mirroring the upload path exactly. Already-synced files are skipped.
+
+Good for first run after activation on a site with an existing media library.
 
 ```bash
 wp metamanager scan
 ```
+
+---
+
+## `embed`
+
+Queue metadata-embedding daemon jobs for one attachment or all supported media. Unlike `import` (which reads tags *from* the file into WordPress), `embed` writes WordPress field values *back into* the file via ExifTool. Works for images, video, audio, and PDF.
+
+Already-completed files are skipped unless `--force` is passed.
+
+```bash
+wp metamanager embed             # all supported files
+wp metamanager embed all         # explicit — same as above
+wp metamanager embed 42          # single attachment by ID
+wp metamanager embed all --force # re-queue already-embedded files
+```
+
+| Flag | Description |
+|------|-------------|
+| `--force` | Re-queue files that already have a completed metadata job. |
 
 ---
 

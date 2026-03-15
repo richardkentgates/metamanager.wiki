@@ -117,6 +117,20 @@ Queue lossless compression for one attachment.
 
 ---
 
+## `POST /attachment/{id}/embed`
+
+**Requires:** `edit_others_posts`
+
+Queue a metadata-embedding daemon job for one attachment. Writes current WordPress field values back into the file via ExifTool.
+
+Returns `404` for an unknown attachment ID, `422 Unprocessable Entity` for unsupported MIME types.
+
+```json
+{ "id": 42, "queued": true }
+```
+
+---
+
 ## `POST /compression-status`
 
 **Requires:** `upload_files`
