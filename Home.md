@@ -24,8 +24,9 @@ WordPress (PHP)                     OS (Bash daemons)
 ─────────────────                   ──────────────────────────────────────
 Upload / scan / edit media file
        │
-       ├── On upload or scan: import_from_file() reads embedded
-       │   tags into empty WordPress fields — never overwrites.
+       ├── On upload or scan: enqueues an 'import' job — daemon
+       │   reads embedded tags and returns them as JSON. WP-Cron
+       │   applies tags to empty WordPress fields — never overwrites.
        ▼
 Write job JSON to                   inotifywait detects new file
   wp-content/metamanager-jobs/             │

@@ -23,7 +23,7 @@ wp metamanager compress all --force  # re-queue already-compressed files
 
 ## `import`
 
-Read embedded tags from each file and populate **empty** WordPress fields. Existing user-set values are **never overwritten**.
+Queue an import job for each file. The metadata daemon reads embedded tags from the file (EXIF/IPTC/XMP, ID3, QuickTime atoms, Vorbis comments, XMP) and returns them as structured JSON. WP-Cron picks up the result and populates **empty** WordPress fields — existing user-set values are **never overwritten**. All MM-managed fields are stored after import, empty or not, so the full field table is always visible on the attachment edit screen.
 
 Tag sources by format:
 - Images: EXIF / IPTC / XMP
@@ -42,7 +42,7 @@ wp metamanager import 42          # single attachment by ID
 
 ## `scan`
 
-Queue daemon jobs for every library file **not yet processed** by Metamanager. For each unsynced file: reads embedded tags into WordPress fields, then queues a metadata-embedding job and (for images and video) a compression job — mirroring the upload path exactly. Already-synced files are skipped.
+Queue daemon jobs for every library file **not yet processed** by Metamanager. For each unsynced file: queues an import job (daemon reads embedded tags → WP-Cron applies to WordPress fields), then queues a metadata-embedding job and (for images and video) a compression job — mirroring the upload path exactly. Already-synced files are skipped.
 
 Good for first run after activation on a site with an existing media library.
 

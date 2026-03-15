@@ -23,7 +23,3 @@
 - [Changelog](https://github.com/richardkentgates/metamanager/blob/main/CHANGELOG.md)
 - [Report an Issue](https://github.com/richardkentgates/metamanager/issues)
 - [Website](https://metamanager.richardkentgates.com)
-
----
-
-> ⚠ **Beta**
