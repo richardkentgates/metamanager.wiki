@@ -68,12 +68,14 @@ History table updated
 - GPS coordinates imported from camera EXIF automatically
 - Images: EXIF + IPTC + XMP written simultaneously
 - MP3: ID3 tags · MP4/MOV/M4A: QuickTime atoms · OGG/FLAC: Vorbis · AVI/WAV/WMV/WMA/PDF: XMP
+- Write-back verification: daemon re-reads file after metadata write; discrepancies flagged on the attachment edit screen
+- Auto-embed site provenance control: Publisher and Website embedding can be disabled in **Media → MM Settings → Metadata Embedding**
 
 **Front-end**
-- Schema.org JSON-LD: `ImageObject`, `VideoObject`, `AudioObject`, `DigitalDocument`
+- Schema.org JSON-LD: `ImageObject`, `VideoObject` (with `duration`), `AudioObject` (with `duration`), `DigitalDocument`
 - Open Graph tags per media type
 - `<link rel="license">` for URL-format copyright values
-- XML media sitemap (`/sitemap-media.xml`) — images and video with extension nodes
+- XML media sitemap (`/sitemap-media.xml`) — cached for 1 hour, automatically added to `robots.txt`, with Google/Bing ping on publish
 - XML video sitemap (`/sitemap-video.xml`) — self-hosted, YouTube, and Vimeo embeds
 
 **WordPress Integration**
@@ -82,7 +84,7 @@ History table updated
 - Full REST API under `metamanager/v1`
 - REST API access control: disable or restrict to an IP allowlist
 - Upload receipt emails (batched, 60-second window)
-- Native auto-updates via GitHub releases
+- Native auto-updates via GitHub releases; post-update notice to restart OS daemons
 - Multisite compatible
 - Clean uninstall with opt-in data removal
 

@@ -41,6 +41,20 @@ If an email fails to send, a dismissible admin notice appears at the top of the 
 
 ---
 
+## Metadata Embedding
+
+Controls whether Publisher (site name) and Website (site URL) are automatically embedded in every metadata write-back job.
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Embed site name and URL in image metadata** | On | When checked, Publisher and Website fields are included in every write-back job. Uncheck to omit them - existing embedded values are not removed; only future jobs are affected. |
+
+The Site Provenance rows in the attachment metadata table are hidden when this setting is disabled. This setting has no effect on per-image fields (Creator, Copyright, Owner, etc.) or any bulk action other than "Inject Site Info".
+
+> Added in v2.1.6.
+
+---
+
 ## Sitemaps
 
 Sitemap settings control which XML sitemap endpoints are active. See [[Media Sitemaps]] for the full field-mapping reference and Google Search Console setup.
@@ -60,7 +74,7 @@ Sitemap settings control which XML sitemap endpoints are active. See [[Media Sit
 
 | Setting | Description |
 |---------|-------------|
-| **Remove all data on uninstall** | When enabled, deleting the plugin from the Plugins screen permanently removes all options, attachment metadata (16 post meta keys), the `wp_metamanager_jobs` table, and the `metamanager-jobs/` queue directory. **Disabled by default — data is preserved unless you explicitly opt in.** |
+| **Remove all data on uninstall** | When enabled, deleting the plugin from the Plugins screen permanently removes all options, attachment metadata (18 post meta keys), the `wp_metamanager_jobs` table, and the `metamanager-jobs/` queue directory. **Disabled by default — data is preserved unless you explicitly opt in.** |
 
 On multisite, each site's setting is checked independently — only sites where the option is enabled are cleaned up.
 

@@ -12,7 +12,7 @@
 
 When the option is enabled, deleting the plugin automatically removes:
 - All plugin options from `wp_options`
-- All custom post meta (16 keys + `_mm_compressed_*` keys)
+- All custom post meta (18 keys + `_mm_compressed_*` keys)
 - The `wp_metamanager_jobs` job-log table
 - The `wp-content/metamanager-jobs/` queue directory
 - The updater transient
@@ -55,14 +55,18 @@ DELETE FROM wp_options WHERE option_name IN
    'mm_delete_data_on_uninstall',
    'mm_api_disabled', 'mm_api_allowed_ips',
    'mm_upload_notify_extra_email',
-   'mm_failed_upload_notices');
+   'mm_failed_upload_notices', 'mm_auto_provenance',
+   'mm_sitemap_media', 'mm_sitemap_images', 'mm_sitemap_video',
+   'mm_sitemap_video_youtube', 'mm_sitemap_video_vimeo',
+   'mm_sitemap_video_selfhosted');
 
 -- Attachment metadata
 DELETE FROM wp_postmeta WHERE meta_key IN
   ('mm_creator', 'mm_copyright', 'mm_owner', 'mm_headline', 'mm_credit',
    'mm_keywords', 'mm_date_created', 'mm_location_city', 'mm_location_state',
    'mm_location_country', 'mm_rating', 'mm_gps_lat', 'mm_gps_lon',
-   'mm_gps_alt', 'mm_meta_synced', '_mm_compressed_full');
+   'mm_gps_alt', 'mm_meta_synced', 'mm_duration',
+   'mm_verify_discrepancies', 'mm_verified_at', '_mm_compressed_full');
 DELETE FROM wp_postmeta WHERE meta_key LIKE '_mm_compressed_%';
 ```
 

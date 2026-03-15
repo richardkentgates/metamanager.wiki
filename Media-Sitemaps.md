@@ -41,7 +41,7 @@ Scans all published posts for embedded video and emits one `<url>` per video fou
 - **YouTube** — `<iframe>` embeds and WordPress oEmbed blocks (`youtu.be`, `youtube.com`)
 - **Vimeo** — `<iframe>` embeds and WordPress oEmbed blocks (`vimeo.com`)
 
-YouTube and Vimeo metadata (title, description, duration) is resolved via the oEmbed API and cached as transients for 24 hours.
+YouTube and Vimeo metadata (title, description, duration) is resolved via the oEmbed API and cached as transients for one week.
 
 ---
 
@@ -67,4 +67,28 @@ Sitemap settings are under **Media → MM Settings → Sitemaps**. Each source c
 3. Enter `sitemap-media.xml` in the "Add a new sitemap" box and click **Submit**.
 4. Repeat for `sitemap-video.xml`.
 
-Both sitemaps refresh on every request — no manual resubmission is needed after new uploads.
+Sitemap XML is cached server-side for one hour and flushed automatically when content changes (post publish/update, media upload or deletion) — no manual resubmission needed.
+
+---
+
+## robots.txt integration
+
+Active sitemaps are automatically appended as `Sitemap:` directives to the WordPress-generated `robots.txt`. No configuration is required — the directives appear whenever the corresponding sitemap setting is enabled:
+
+```
+Sitemap: https://example.com/sitemap-media.xml
+Sitemap: https://example.com/sitemap-video.xml
+```
+
+---
+
+## Search engine ping
+
+Whenever a post is published, Metamanager sends a non-blocking background ping to Google and Bing notifying them of the updated sitemaps:
+
+```
+https://www.google.com/ping?sitemap=https%3A%2F%2Fexample.com%2Fsitemap-media.xml
+https://www.bing.com/ping?sitemap=https%3A%2F%2Fexample.com%2Fsitemap-media.xml
+```
+
+Pings are only sent for sitemaps that are currently enabled. The request is non-blocking — it never delays the publish action.

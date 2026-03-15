@@ -49,6 +49,52 @@ Emitted as a `<script type="application/ld+json">` block. Includes `GeoCoordinat
 
 ---
 
+## Schema.org `VideoObject` example
+
+Emitted for video attachments. `duration` is populated in ISO 8601 format when the daemon has recorded the file's duration via `ffprobe`.
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "url": "https://example.com/wp-content/uploads/clip.mp4",
+  "name": "Product demo reel",
+  "description": "A two-minute walkthrough of the new dashboard interface.",
+  "creator": { "@type": "Person", "name": "Jane Doe" },
+  "copyrightNotice": "\u00a9 2026 Acme Corp",
+  "keywords": ["product", "demo", "dashboard"],
+  "duration": "PT2M15S",
+  "uploadDate": "2026-01-20",
+  "contentUrl": "https://example.com/wp-content/uploads/clip.mp4",
+  "encodingFormat": "video/mp4"
+}
+```
+
+---
+
+## Schema.org `AudioObject` example
+
+Emitted for audio attachments. `duration` is populated when the daemon has recorded the file's duration via `ffprobe`.
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "AudioObject",
+  "url": "https://example.com/wp-content/uploads/track.mp3",
+  "name": "Episode 42: Deep Dive into CSS Grid",
+  "description": "A 45-minute episode covering advanced CSS Grid layout techniques.",
+  "creator": { "@type": "Person", "name": "Jane Doe" },
+  "copyrightNotice": "\u00a9 2026 Jane Doe",
+  "keywords": ["css", "grid", "web development"],
+  "duration": "PT45M30S",
+  "uploadDate": "2026-01-18",
+  "contentUrl": "https://example.com/wp-content/uploads/track.mp3",
+  "encodingFormat": "audio/mpeg"
+}
+```
+
+---
+
 ## Open Graph tags
 
 Type-appropriate properties are emitted per media family:
