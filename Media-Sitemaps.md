@@ -11,22 +11,25 @@ Metamanager generates two XML sitemap endpoints served directly by WordPress —
 
 ## Media Sitemap (`/sitemap-media.xml`)
 
-Each `<url>` entry contains an `<image:image>` extension node (when Image Sitemap is enabled) and a `<video:video>` extension node for video attachments (when Video Sitemap is enabled). Fields are populated from metadata stored by Metamanager:
+Each `<url>` entry contains an `<image:image>` extension node for images and a `<video:video>` extension node for video attachments. Audio and PDF entries are included as plain `<url>` entries. Fields are populated from metadata stored by Metamanager:
 
 | Sitemap field | Source |
 |---------------|--------|
-| `<loc>` | Attachment permalink |
+| `<loc>` | Attachment permalink; PDF entries use the direct file URL |
 | `<image:loc>` | File URL |
-| `<image:title>` | Post title |
+| `<image:title>` | `mm_headline`, falling back to post title |
 | `<image:caption>` | Post excerpt |
 | `<image:license>` | Copyright field (when a URL) |
-| `<video:title>` | Post title |
+| `<image:geo_location>` | City and country when GPS is present; decimal coordinates as fallback |
+| `<video:title>` | `mm_headline`, falling back to post title |
 | `<video:description>` | Post excerpt |
 | `<video:content_loc>` | File URL |
 | `<video:duration>` | Duration in seconds (from `ffprobe` via daemon) |
-| `<video:publication_date>` | Post date |
-| `<video:rating>` | Rating field (0–5, normalised to 0–1 for Google) |
-| `<video:family_friendly>` | `yes` when rating ≤ 4 |
+| `<video:publication_date>` | `mm_date_created` field |
+| `<video:rating>` | `mm_rating` field (0–5 scale) |
+| `<video:family_friendly>` | `yes` when rating ≤ 4, `no` when rating > 4 |
+| `<video:tag>` | `mm_keywords` — one `<video:tag>` element per keyword (max 32) |
+| `<video:uploader>` | `mm_creator` — with author profile URL as `info` attribute |
 
 ---
 
@@ -65,20 +68,3 @@ Sitemap settings are under **Media → MM Settings → Sitemaps**. Each source c
 4. Repeat for `sitemap-video.xml`.
 
 Both sitemaps refresh on every request — no manual resubmission is needed after new uploads.
-
----
-
-## Planned Enhancements
-
-The following tags are not yet emitted but the underlying metadata is already stored and could be added in a future release:
-
-| Tag | Source |
-|-----|--------|
-| `<image:geo_location>` | `mm_gps_latitude` / `mm_gps_longitude` — as `"{lat},{lng}"` or reverse-geocoded city/country |
-| `<video:tag>` | `mm_keywords` — one element per keyword (Google supports up to 32 tags) |
-| `<video:uploader>` | `mm_creator` — with `info` attribute pointing to the author profile URL |
-
-Additional attachment types not yet included in `sitemap-media.xml`:
-
-- **PDFs** — Google indexes PDFs directly by file URL; including them as plain `<url>` entries (no extension nodes required) improves discoverability.
-- **Audio pages** — No official sitemap extension exists for audio, but attachment pages with Schema.org `AudioObject` JSON-LD can be submitted as standard `<url>` entries.
