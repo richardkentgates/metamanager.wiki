@@ -48,11 +48,20 @@ Configuration is in [`phpstan.neon`](https://github.com/richardkentgates/metaman
 
 ## CI / Code Scanning
 
-Every push to `main` and every pull request runs the **Code Scanning** workflow (`.github/workflows/codeql.yml`), which has six jobs:
+Every push to `main` and every pull request runs two workflows:
 
+**PHPUnit Integration Tests** (`.github/workflows/phpunit.yml`):
+| PHP | WordPress | Tests |
+|-----|-----------|-------|
+| 8.1 | 6.4 | 155 tests, 246 assertions |
+| 8.2 | 6.5 | 155 tests, 246 assertions |
+| 8.3 | latest | 155 tests, 246 assertions |
+
+Tests run against a real WordPress install and MySQL 8.0. ExifTool is installed automatically on the runner.
+
+**Code Scanning** (`.github/workflows/codeql.yml`):
 | Job | Tool | PHP version | Scope |
 |-----|------|-------------|-------|
-| **PHPUnit Integration Tests** | PHPUnit 9.6 + wp-phpunit | 8.0, 8.1, 8.2, 8.3 | Full integration test suite (62 tests, 114 assertions) against a real WordPress install and MySQL 8.0 |
 | **PHP Lint** | `php -l` | 8.0, 8.1, 8.2, 8.3 | Syntax check on all PHP files |
 | **PHPStan** | Level 5 with WordPress stubs | 8.0, 8.1, 8.2, 8.3 | Static analysis — must produce zero errors |
 | **CodeQL — JavaScript** | GitHub CodeQL (`security-and-quality`) | — | `assets/js/` |

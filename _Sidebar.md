@@ -10,6 +10,7 @@
 - [[Metadata Fields]]
 - [[Schema and Open Graph]]
 - [[Media Sitemaps]]
+- [[RSS Feed]]
 - [[WP-CLI]]
 - [[REST API]]
 

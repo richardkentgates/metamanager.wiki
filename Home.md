@@ -2,8 +2,8 @@
 
 **Metamanager** is a WordPress plugin that provides lossless compression for images, video, and audio; bidirectional metadata sync between WordPress fields and embedded file tags (EXIF/IPTC/XMP, ID3, QuickTime atoms, Vorbis comments, and XMP); PDF metadata import; and automatic front-end Schema.org JSON-LD and Open Graph output for all media types — all powered by OS-level daemons and native WordPress APIs.
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![WordPress](https://img.shields.io/badge/WordPress-6.0%2B-blue)](https://wordpress.org)
+[![License: GPL-2.0-or-later](https://img.shields.io/badge/License-GPL--2.0--or--later-blue.svg)](https://www.gnu.org/licenses/gpl-2.0)
+[![WordPress](https://img.shields.io/badge/WordPress-6.2%2B-blue)](https://wordpress.org)
 [![PHP](https://img.shields.io/badge/PHP-8.0%2B-purple)](https://php.net)
 [![Status](https://img.shields.io/badge/status-stable-green)](https://github.com/richardkentgates/metamanager/releases)
 
@@ -78,6 +78,23 @@ History table updated
 - XML media sitemap (`/sitemap-media.xml`) — cached for 1 hour, automatically added to `robots.txt`, with Google/Bing ping on publish
 - XML video sitemap (`/sitemap-video.xml`) — self-hosted, YouTube, and Vimeo embeds
 
+**Web-layer metadata (SEO)**
+- Titles and descriptions — per-post/term/user templates with token variables
+- Open Graph and Twitter/X Card — all content types, per-post image override
+- Schema.org JSON-LD — 20+ types: Article, Product, FAQ, HowTo, Event, LocalBusiness, BreadcrumbList, and more
+- XML sitemap index at `/sitemap.xml` (cached, auto-flushed on content changes) + per-type sub-sitemaps
+- Dynamic `robots.txt` — live-served, customisable, auto-appended `Sitemap:` directive
+- HTML sitemap shortcode `[mm_sitemap]`
+- Business profile — LocalBusiness JSON-LD, contact card block, vCard/JSON export
+- Author archive Person JSON-LD
+- Head hygiene — removes WordPress noise tags, orphan/thin content audits
+
+**RSS Feed Cleanup**
+- Strips WordPress's default RSS 2.0 noise via output buffering: `<wfw:commentRss>`, `<slash:comments>`, `xmlns:wfw`, `xmlns:slash`, `<atom:link rel="self">`
+- Generator tag removal via `the_generator` filter
+- Excerpt vs full-content toggle, custom channel title and copyright
+- Configured from **Metamanager → RSS Feed**
+
 **WordPress Integration**
 - Native dashboard fields, job dashboard, Media Library column with pending-queue indicators
 - WP-CLI command group: `wp metamanager compress|import|scan|queue|stats`
@@ -99,6 +116,7 @@ History table updated
 | [[Metadata Fields]] | Full tag mapping tables for every supported file type |
 | [[Schema and Open Graph]] | JSON-LD output, Open Graph tags, license link |
 | [[Media Sitemaps]] | `/sitemap-media.xml` and `/sitemap-video.xml` — settings, field mapping, Google Search Console |
+| [[RSS Feed]] | Feed cleanup settings — what gets stripped, why, and all options |
 | [[WP-CLI]] | All five commands with flags and examples |
 | [[REST API]] | All endpoints, parameters, authentication, access control |
 | [[Daemon Management]] | Status, logs, restart, service unit details |
