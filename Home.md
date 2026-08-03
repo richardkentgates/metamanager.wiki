@@ -1,19 +1,17 @@
-# Metamanager
+# Metamanager Server
 
-**Metamanager** is a WordPress plugin that provides lossless compression for images, video, and audio; bidirectional metadata sync between WordPress fields and embedded file tags (EXIF/IPTC/XMP, ID3, QuickTime atoms, Vorbis comments, and XMP); PDF metadata import; and automatic front-end Schema.org JSON-LD and Open Graph output for all media types — all powered by OS-level daemons and native WordPress APIs.
+**Metamanager Server** provides the OS-level daemons, systemd services, and Debian packaging for the [Metamanager WordPress plugin](https://github.com/richardkentgates/metamanager-plugin).
 
-[![License: GPL-2.0-or-later](https://img.shields.io/badge/License-GPL--2.0--or--later-blue.svg)](https://www.gnu.org/licenses/gpl-2.0)
-[![WordPress](https://img.shields.io/badge/WordPress-6.2%2B-blue)](https://wordpress.org)
-[![PHP](https://img.shields.io/badge/PHP-8.0%2B-purple)](https://php.net)
-[![Status](https://img.shields.io/badge/status-stable-green)](https://github.com/richardkentgates/metamanager/releases)
+The server installs compression and metadata embedding daemons that watch a filesystem job queue and process media files using ExifTool, jpegtran, optipng, cwebp, and ffmpeg — all outside of PHP so WordPress never blocks on the hot path.
 
----
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![Platform](https://img.shields.io/badge/Platform-Linux-FCC624?logo=linux&logoColor=black)](https://github.com/richardkentgates/metamanager#requirements)
+[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=github-sponsors)](https://github.com/sponsors/richardkentgates)
+![Status](https://img.shields.io/badge/status-stable-brightgreen)
 
-## Why Metamanager
+**[Plugin docs → mm-plugin.richardkentgates.com](https://mm-plugin.richardkentgates.com)** · **[Server docs → metamanager.richardkentgates.com](https://metamanager.richardkentgates.com)**
 
-WordPress's built-in media handling is PHP-only. PHP cannot do lossless JPEG, PNG, or WebP compression, has no native video remux, and its metadata tools are limited to basic EXIF with no IPTC or XMP support. Metamanager offloads all media work to the OS where purpose-built tools — `jpegtran`, `optipng`, `cwebp`, `ffmpeg`, and `ExifTool` — do the job properly.
-
-PHP's role is coordinator only: write the instruction, let the daemon execute it.
+> **Looking for the WordPress plugin?** Features, metadata fields, Schema.org, sitemaps, WP-CLI, and REST API documentation live in the [plugin repository](https://github.com/richardkentgates/metamanager-plugin).
 
 ---
 
@@ -21,12 +19,14 @@ PHP's role is coordinator only: write the instruction, let the daemon execute it
 
 ```
 WordPress (PHP)                     OS (Bash daemons)
-─────────────────                   ──────────────────────────────────────
+────────────────                    ──────────────────────────────────────
 Upload / scan / edit media file
        │
-       ├── On upload or scan: enqueues an 'import' job — daemon
-       │   reads embedded tags and returns them as JSON. WP-Cron
-       │   applies tags to empty WordPress fields — never overwrites.
+       ├── On upload or scan: enqueue_import_job() writes an
+       │   'import' job — daemon reads embedded tags (EXIF/IPTC/
+       │   XMP, ID3, QuickTime, Vorbis, GPS) and returns them
+       │   as JSON. WP-Cron applies to WP fields, never overwrites.
+       │
        ▼
 Write job JSON to                   inotifywait detects new file
   wp-content/metamanager-jobs/             │
@@ -54,72 +54,38 @@ History table updated
 
 ---
 
-## Features
-
-**Compression**
-- Lossless JPEG via `jpegtran` (no re-encoding, no pixel changes)
-- Lossless PNG via `optipng`
-- Lossless WebP via `cwebp -lossless`
-- Video container remux via `ffmpeg -c copy` (no transcoding)
-
-**Metadata**
-- Bidirectional sync: import on upload or library scan, write-back on save
-- 11 custom fields per file: Creator, Copyright, Owner, Headline, Credit, Keywords, Date Created, Rating, City, State/Province, Country
-- GPS coordinates imported from camera EXIF automatically
-- Images: EXIF + IPTC + XMP written simultaneously
-- MP3: ID3 tags · MP4/MOV/M4A: QuickTime atoms · OGG/FLAC: Vorbis · AVI/WAV/WMV/WMA/PDF: XMP
-- Write-back verification: daemon re-reads file after metadata write; discrepancies flagged on the attachment edit screen
-- Auto-embed site provenance control: Publisher and Website embedding can be disabled in **Media → MM Settings → Metadata Embedding**
-
-**Front-end**
-- Schema.org JSON-LD: `ImageObject`, `VideoObject` (with `duration`), `AudioObject` (with `duration`), `DigitalDocument`
-- Open Graph tags per media type
-- `<link rel="license">` for URL-format copyright values
-- XML media sitemap (`/sitemap-media.xml`) — cached for 1 hour, automatically added to `robots.txt`, with Google/Bing ping on publish
-- XML video sitemap (`/sitemap-video.xml`) — self-hosted, YouTube, and Vimeo embeds
-
-**Web-layer metadata (SEO)**
-- Titles and descriptions — per-post/term/user templates with token variables
-- Open Graph and Twitter/X Card — all content types, per-post image override
-- Schema.org JSON-LD — 20+ types: Article, Product, FAQ, HowTo, Event, LocalBusiness, BreadcrumbList, and more
-- XML sitemap index at `/sitemap.xml` (cached, auto-flushed on content changes) + per-type sub-sitemaps
-- Dynamic `robots.txt` — live-served, customisable, auto-appended `Sitemap:` directive
-- HTML sitemap shortcode `[mm_sitemap]`
-- Business profile — LocalBusiness JSON-LD, contact card block, vCard/JSON export
-- Author archive Person JSON-LD
-- Head hygiene — removes WordPress noise tags, orphan/thin content audits
-
-**RSS Feed Cleanup**
-- Strips WordPress's default RSS 2.0 noise via output buffering: `<wfw:commentRss>`, `<slash:comments>`, `xmlns:wfw`, `xmlns:slash`, `<atom:link rel="self">`
-- Generator tag removal via `the_generator` filter
-- Excerpt vs full-content toggle, custom channel title and copyright
-- Configured from **Metamanager → RSS Feed**
-
-**WordPress Integration**
-- Native dashboard fields, job dashboard, Media Library column with pending-queue indicators
-- WP-CLI command group: `wp metamanager compress|import|scan|queue|stats`
-- Full REST API under `metamanager/v1`
-- REST API access control: disable or restrict to an IP allowlist
-- Upload receipt emails (batched, 60-second window)
-- Native auto-updates via GitHub releases; post-update notice to restart OS daemons
-- Multisite compatible
-- Clean uninstall with opt-in data removal
-
----
-
 ## Wiki Pages
 
 | Page | Contents |
 |------|----------|
 | [[Installation]] | Requirements, quick install, manual install, updating |
-| [[Configuration]] | Settings: compression, REST API, upload notifications, uninstall |
-| [[Metadata Fields]] | Full tag mapping tables for every supported file type |
-| [[Schema and Open Graph]] | JSON-LD output, Open Graph tags, license link |
-| [[Media Sitemaps]] | `/sitemap-media.xml` and `/sitemap-video.xml` — settings, field mapping, Google Search Console |
-| [[RSS Feed]] | Feed cleanup settings — what gets stripped, why, and all options |
-| [[WP-CLI]] | All five commands with flags and examples |
-| [[REST API]] | All endpoints, parameters, authentication, access control |
-| [[Daemon Management]] | Status, logs, restart, service unit details |
-| [[Uninstall]] | Admin route, daemon removal, manual SQL cleanup |
-| [[Credits]] | Open source tools and licenses |
-| [[Contributing]] | Local dev setup, running PHPStan, CI jobs, submitting changes |
+| [[Daemon Management]] | Status, logs, restart, service unit details, job queue |
+
+---
+
+## Quick Install
+
+```bash
+# Import the GPG key
+wget -q -O /tmp/metamanager.key https://apt.richardkentgates.com/key.gpg
+sudo gpg --batch --yes --dearmor -o /usr/share/keyrings/metamanager.gpg /tmp/metamanager.key
+
+# Add the apt repository
+echo "deb [signed-by=/usr/share/keyrings/metamanager.gpg] https://apt.richardkentgates.com bookworm main" | sudo tee /etc/apt/sources.list.d/metamanager.list
+
+# Install
+sudo apt update && sudo apt install metamanager
+```
+
+This installs the compression and metadata daemons, systemd services (auto-enabled), and all OS dependencies. After installing, install the [WordPress plugin](https://github.com/richardkentgates/metamanager-plugin) and activate it.
+
+---
+
+## Links
+
+- [GitHub repository](https://github.com/richardkentgates/metamanager)
+- [Plugin repository](https://github.com/richardkentgates/metamanager-plugin)
+- [Server documentation](https://metamanager.richardkentgates.com)
+- [Plugin documentation](https://mm-plugin.richardkentgates.com)
+- [Report an issue](https://github.com/richardkentgates/metamanager/issues)
+- [Sponsor](https://github.com/sponsors/richardkentgates)
