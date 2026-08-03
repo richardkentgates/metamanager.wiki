@@ -6,6 +6,9 @@
 - [[Installation]]
 - [[Daemon Management]]
 
+**Reference**
+- [[Software Compatibility]]
+
 **Links**
 - [Plugin Wiki](https://github.com/richardkentgates/metamanager-plugin/wiki)
 - [Server Docs](https://metamanager.richardkentgates.com)
