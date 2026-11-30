@@ -7,7 +7,7 @@ Metamanager uses two systemd services to process jobs:
 | `metamanager-compress-daemon` | `jpegtran` / `optipng` / `cwebp` / `ffmpeg` | Lossless compression and video remux |
 | `metamanager-meta-daemon` | ExifTool | Metadata write-back to all file types |
 
-Both daemons run as the web-server user detected at install time by `metamanager-install.sh` (e.g. `www-data` on Debian/Ubuntu, `wordpress` or `apache` on RHEL/AlmaLinux). They watch the job queue directory with `inotifywait`, and process jobs immediately on file creation — no polling delay.
+Both daemons run as the web-server user detected at install time by `metamanager-install.sh` (e.g. `www-data` on Debian/Ubuntu, `wordpress` or `apache` on RHEL/AlmaLinux). They poll the WordPress database via WP-CLI for pending jobs, claim them atomically, process, and finish them. The polling interval is 2 seconds (backing off when idle).
 
 ---
 

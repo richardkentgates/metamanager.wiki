@@ -2,7 +2,7 @@
 
 **Metamanager Server** provides the OS-level daemons, systemd services, and Debian packaging for the [Metamanager WordPress plugin](https://github.com/richardkentgates/metamanager-plugin).
 
-The server installs compression and metadata embedding daemons that watch a filesystem job queue and process media files using ExifTool, jpegtran, optipng, cwebp, and ffmpeg — all outside of PHP so WordPress never blocks on the hot path.
+The server installs three daemons — compression (jpegtran/optipng/ffmpeg), metadata (ExifTool), and WebP generation (cwebp) — that poll the WordPress database via WP-CLI for jobs. All media processing happens outside PHP so WordPress never blocks on the hot path.
 
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Platform](https://img.shields.io/badge/Platform-Linux-FCC624?logo=linux&logoColor=black)](https://github.com/richardkentgates/metamanager#requirements)
@@ -28,7 +28,7 @@ Upload / scan / edit media file
        │   as JSON. WP-Cron applies to WP fields, never overwrites.
        │
        ▼
-Write job JSON to                   inotifywait detects new file
+Insert job row in DB               Daemon polls and claims job
   wp-content/metamanager-jobs/             │
   compress/  or  meta/             ◄───────┘
                                           │
@@ -67,11 +67,10 @@ History table updated
 
 ```bash
 # Import the GPG key
-wget -q -O /tmp/metamanager.key https://apt.richardkentgates.com/key.gpg
-sudo gpg --batch --yes --dearmor -o /usr/share/keyrings/metamanager.gpg /tmp/metamanager.key
+sudo wget -q -O /usr/share/keyrings/gcm-repo-key.gpg https://apt.richardkentgates.com/gcm-repo-key.gpg
 
 # Add the apt repository
-echo "deb [signed-by=/usr/share/keyrings/metamanager.gpg] https://apt.richardkentgates.com bookworm main" | sudo tee /etc/apt/sources.list.d/metamanager.list
+echo "deb [signed-by=/usr/share/keyrings/gcm-repo-key.gpg] https://apt.richardkentgates.com stable main" | sudo tee /etc/apt/sources.list.d/metamanager.list
 
 # Install
 sudo apt update && sudo apt install metamanager

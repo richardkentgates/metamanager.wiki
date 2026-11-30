@@ -33,9 +33,9 @@ File sync services can:
 - Upload or download the same file the daemon is modifying, creating write conflicts
 - Lock files during sync, causing ExifTool or jpegtran to fail
 - Create duplicate or temporary copies that confuse the daemon's file tracking
-- Trigger file change events that interfere with inotifywait
+- Trigger file change events that interfere with file operations
 
-**Recommendation:** Disable file sync on the `wp-content/uploads/` directory while Metamanager is active, or exclude the Metamanager job queue (`wp-content/metamanager-jobs/`) from sync.
+**Recommendation:** Disable file sync on the `wp-content/uploads/` directory while Metamanager is active.
 
 ---
 
@@ -113,9 +113,9 @@ Page cache and object cache plugins do not touch media files. They are safe to u
 
 ---
 
-## inotifywait Limits
+## Database Load
 
-The daemons use `inotifywait` to watch for new job files. The Linux kernel has a maximum inotify queue size per user. If thousands of job files are created faster than the daemon processes them, the inotify queue can overflow (`IN_Q_OVERFLOW`), causing events to be silently dropped.
+The daemons poll the WordPress database via WP-CLI. High-frequency job creation increases database load. The polling interval (2s, backing off to 10s when idle) limits impact.
 
 **Mitigation:** The daemon's startup drain loop processes any pre-existing jobs before starting inotifywait. The `MAX_CONCURRENT=4` limit in the daemon scripts also throttles processing.
 
